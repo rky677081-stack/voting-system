@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Your Vote - Indian Voting System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="Election-Commission_Preview-preview.png" alt="Election Commission" class="logo-img">
+                <h1>भारत निर्वाचन आयोग</h1>
+                <p>Election Commission of India</p>
+            </div>
+            <nav class="nav">
+                <span class="user-info" id="userInfo"></span>
+                <button id="darkModeToggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+
+            <!-- Voting header -->
+            <div class="voting-header">
+                <h2><i class="fas fa-vote-yea"></i> Cast Your Vote</h2>
+                <div class="voting-info">
+                    <p><strong>Constituency:</strong> <span id="userConstituency"></span></p>
+                    <p><strong>State:</strong> <span id="userState"></span></p>
+                </div>
+            </div>
+
+            <!-- ── Election not started ── -->
+            <div id="electionNotStarted" style="display:none" class="election-status-box status-not-started">
+                <i class="fas fa-hourglass-start"></i>
+                <h3>Election Has Not Started Yet</h3>
+                <p>Please check back later. The election will begin soon.</p>
+            </div>
+
+            <!-- ── Election running: countdown + voting ── -->
+            <div id="electionRunning" style="display:none">
+                <!-- Countdown banner -->
+                <div id="countdownBanner" class="countdown-banner" style="display:none">
+                    <p class="countdown-label"><i class="fas fa-clock"></i> Election ends in</p>
+                    <div class="countdown-grid">
+                        <div class="countdown-box"><span id="cd-days">00</span><small>Days</small></div>
+                        <div class="countdown-box"><span id="cd-hours">00</span><small>Hours</small></div>
+                        <div class="countdown-box"><span id="cd-mins">00</span><small>Mins</small></div>
+                        <div class="countdown-box"><span id="cd-secs">00</span><small>Secs</small></div>
+                    </div>
+                </div>
+
+                <!-- Voting section -->
+                <div id="votingSection">
+                    <div class="candidates-grid" id="candidatesGrid"></div>
+                </div>
+
+                <!-- Already voted -->
+                <div id="alreadyVoted" class="already-voted" style="display:none">
+                    <div class="voted-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Thank You for Voting!</h3>
+                        <p>You have already cast your vote in this election.</p>
+                        <p>Results will be published after the election ends.</p>
+                    </div>
+                </div>
+
+                <!-- Not verified -->
+                <div id="notVerified" class="not-verified" style="display:none">
+                    <div class="verification-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Account Not Verified</h3>
+                        <p>Your voter account is not yet verified by the Election Commission.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Election ended: results ── -->
+            <div id="electionEnded" style="display:none">
+                <div class="results-header-banner">
+                    <i class="fas fa-flag-checkered"></i>
+                    <div>
+                        <h2>Official Election Results</h2>
+                        <p>Showing results for your registered constituency only.</p>
+                    </div>
+                </div>
+
+                <!-- Results loading state -->
+                <div id="resultsLoading" class="results-loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading results...
+                </div>
+
+                <!-- Results error state -->
+                <div id="resultsError" class="results-error" style="display:none">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p id="resultsErrorMsg">Failed to load results.</p>
+                    <button class="btn btn-secondary" onclick="loadVoterResults()">
+                        <i class="fas fa-redo"></i> Retry
+                    </button>
+                </div>
+
+                <!-- Results container -->
+                <div id="voterResultsContainer" style="display:none"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Vote Confirmation Modal -->
+    <div id="confirmVoteModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-vote-yea"></i> Confirm Your Vote</h2>
+            <div class="vote-confirmation">
+                <div class="candidate-preview" id="candidatePreview"></div>
+                <div class="confirmation-text">
+                    <p><strong>Are you sure you want to vote for this candidate?</strong></p>
+                    <p class="warning-text">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Once submitted, your vote cannot be changed.
+                    </p>
+                </div>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-primary" onclick="confirmVote()">
+                        <i class="fas fa-check"></i> Confirm Vote
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('confirmVoteModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Vote Cast Successfully!</h2>
+            <p>Thank you for participating in the democratic process.</p>
+            <p>Your vote has been recorded securely.</p>
+            <button class="btn btn-primary" onclick="redirectToHome()">
+                <i class="fas fa-home"></i> Return to Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing your vote...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Election Commission of India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/voting.js"></script>
+    <script src="js/darkmode.js"></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS.CSS — Modal, Input, Button, Toast, Background
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Animated Page Background ────────────────────────────── */
+body {
+    background: linear-gradient(135deg, #ff9933, #ffffff, #138808, #ff9933);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+}
+
+@keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #1a0a00, #121212, #0a1f0a, #1a0a00);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+}
+
+/* ── 2. Modal Overlay Fade ───────────────────────────────────── */
+.modal {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.modal-open {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    animation: overlayFadeIn 0.3s ease forwards;
+}
+
+.modal.modal-closing {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    animation: overlayFadeOut 0.28s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes overlayFadeOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* ── 3. Modal Content Scale + Fade ──────────────────────────── */
+.modal-content {
+    margin: 0 !important;
+    transform: scale(0.85) translateY(-30px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.3s ease;
+    will-change: transform, opacity;
+}
+
+.modal-open .modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    transition-delay: 0.05s;
+}
+
+.modal-closing .modal-content {
+    transform: scale(0.88) translateY(-20px);
+    opacity: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    transition-delay: 0s;
+}
+
+/* ── 4. Form Slide Transition (Login ↔ Register) ─────────────── */
+.modal-content.slide-out-left {
+    animation: slideOutLeft 0.3s ease forwards;
+}
+
+.modal-content.slide-in-right {
+    animation: slideInRight 0.3s ease forwards;
+}
+
+.modal-content.slide-out-right {
+    animation: slideOutRight 0.3s ease forwards;
+}
+
+.modal-content.slide-in-left {
+    animation: slideInLeft 0.3s ease forwards;
+}
+
+@keyframes slideOutLeft {
+    from { transform: translateX(0); opacity: 1; }
+    to   { transform: translateX(-60px); opacity: 0; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(60px); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to   { transform: translateX(60px); opacity: 0; }
+}
+
+@keyframes slideInLeft {
+    from { transform: translateX(-60px); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
+
+/* ── 5. Floating Label Inputs ────────────────────────────────── */
+.float-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.float-group input,
+.float-group select {
+    width: 100%;
+    padding: 18px 14px 8px 14px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Label default — sits in the middle of the field */
+.float-group .float-label {
+    position: absolute;
+    left: 14px;
+    top: 14px;                  /* fixed px, not 50% — works inside password-wrapper too */
+    font-size: 0.95rem;
+    color: #999;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    padding: 0 4px;
+    line-height: 1;
+    z-index: 1;
+}
+
+/* Floated state */
+.float-group.focused   .float-label,
+.float-group.has-value .float-label {
+    top: -9px;
+    font-size: 0.72rem;
+    color: #ff9933;
+    background: white;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Select always keeps label floated — dropdown text is always visible */
+.float-group:has(select) .float-label {
+    top: -9px;
+    font-size: 0.72rem;
+    color: #999;
+    background: white;
+    font-weight: 600;
+}
+
+.float-group:has(select).focused   .float-label,
+.float-group:has(select).has-value .float-label {
+    color: #ff9933;
+}
+
+body.dark-mode .float-group:has(select) .float-label {
+    background: #1e1e1e;
+}
+
+body.dark-mode .float-group.focused   .float-label,
+body.dark-mode .float-group.has-value .float-label {
+    background: #1e1e1e;
+    color: #ff9933;
+}
+
+/* Border glow on focus */
+.float-group input:focus,
+.float-group select:focus {
+    border-color: #ff9933;
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.18),
+                0 2px 8px rgba(255, 153, 51, 0.12);
+}
+
+/* Select — top padding reduced since label is always floated above */
+.float-group select {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    appearance: auto;
+    cursor: pointer;
+    background-color: white;
+}
+
+body.dark-mode .float-group select {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+/* Password wrapper inside float-group */
+.float-group .password-wrapper {
+    position: relative;
+}
+
+.float-group .password-wrapper input {
+    padding-right: 44px;
+}
+
+/* ── 6. Input Focus Ripple Line ──────────────────────────────── */
+.float-group::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff9933, #ff6600);
+    border-radius: 0 0 10px 10px;
+    transition: width 0.35s ease, left 0.35s ease;
+}
+
+.float-group.focused::after {
+    width: 100%;
+    left: 0;
+}
+
+/* ── 7. Button Animations ────────────────────────────────────── */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease,
+                background 0.25s ease !important;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.97) !important;
+    box-shadow: none !important;
+}
+
+/* Ripple effect */
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0);
+    animation: rippleAnim 0.55s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+}
+
+/* Loading state */
+.btn.btn-loading {
+    pointer-events: none;
+    opacity: 0.82;
+}
+
+.btn.btn-loading .btn-text { opacity: 0; }
+
+.btn.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── 8. Password Eye Toggle Animation ───────────────────────── */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    font-size: 1rem;
+    transition: color 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #ff9933;
+}
+
+.toggle-password.toggled {
+    animation: eyePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes eyePop {
+    0%   { transform: translateY(-50%) scale(1); }
+    50%  { transform: translateY(-50%) scale(1.4) rotate(15deg); }
+    100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+}
+
+/* ── 9. Password Strength Meter Animation ────────────────────── */
+.strength-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.45s ease;
+}
+
+.strength-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    transition: color 0.3s ease;
+    animation: labelPop 0.25s ease;
+}
+
+@keyframes labelPop {
+    0%   { transform: scale(0.9); opacity: 0.5; }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+.pwd-checklist li {
+    transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.pwd-checklist li.pass {
+    transform: translateX(4px);
+}
+
+/* ── 10. Shake Animation (Error) ─────────────────────────────── */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    15%       { transform: translateX(-8px); }
+    30%       { transform: translateX(8px); }
+    45%       { transform: translateX(-6px); }
+    60%       { transform: translateX(6px); }
+    75%       { transform: translateX(-3px); }
+    90%       { transform: translateX(3px); }
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ── 11. Toast Notifications ─────────────────────────────────── */
+#toastContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    min-width: 280px;
+    max-width: 360px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    pointer-events: all;
+    animation: toastSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.toast.toast-hide {
+    animation: toastSlideOut 0.3s ease forwards;
+}
+
+.toast-success {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border-left: 4px solid #2e7d32;
+    color: #1b5e20;
+}
+
+.toast-error {
+    background: linear-gradient(135deg, #fce4ec, #fff3e0);
+    border-left: 4px solid #c62828;
+    color: #b71c1c;
+}
+
+.toast-info {
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    border-left: 4px solid #1565c0;
+    color: #0d47a1;
+}
+
+.toast-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 0 0 12px 12px;
+    animation: toastProgress 3.5s linear forwards;
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateX(120px); opacity: 0; }
+    to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes toastSlideOut {
+    from { transform: translateX(0);     opacity: 1; max-height: 80px; margin-bottom: 0; }
+    to   { transform: translateX(120px); opacity: 0; max-height: 0;    margin-bottom: -10px; }
+}
+
+@keyframes toastProgress {
+    from { width: 100%; }
+    to   { width: 0%; }
+}
+
+/* ── 12. Success Checkmark ───────────────────────────────────── */
+.success-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #138808, #0f6606);
+    color: white;
+    font-size: 2rem;
+    margin: 0 auto 16px;
+    animation: checkPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes checkPop {
+    0%   { transform: scale(0) rotate(-45deg); opacity: 0; }
+    60%  { transform: scale(1.2) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+/* ── 13. Close Button Hover ──────────────────────────────────── */
+.close {
+    transition: transform 0.2s ease, color 0.2s ease !important;
+}
+
+.close:hover {
+    transform: rotate(90deg) scale(1.2) !important;
+    color: #ff3300 !important;
+}
+
+/* ── 14. Dark Mode Toast Overrides ──────────────────────────── */
+body.dark-mode .toast-success {
+    background: linear-gradient(135deg, #1b2e1b, #1e2e10);
+    color: #a5d6a7;
+}
+
+body.dark-mode .toast-error {
+    background: linear-gradient(135deg, #2e1b1b, #2e1e10);
+    color: #ef9a9a;
+}
+
+body.dark-mode .toast-info {
+    background: linear-gradient(135deg, #1b1e2e, #1e1b2e);
+    color: #90caf9;
+}
+
+/* ── 15. Responsive ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+    #toastContainer {
+        top: auto;
+        bottom: 20px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .toast {
+        min-width: unset;
+        max-width: 100%;
+    }
+
+    .modal-content {
+        width: 95% !important;
+        padding: 20px !important;
+    }
+}

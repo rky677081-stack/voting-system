@@ -1,0 +1,4 @@
+MODEL CHECK: Model { Candidate }
+🚀 Server running on http://localhost:5000
+✅ MongoDB Connected
+VERIFY EMAIL HIT: rky677081@gmail.com

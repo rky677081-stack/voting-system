@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Indian Voting System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="Election-Commission_Preview-preview.png" alt="Election Commission" class="logo-img">
+                <h1>Admin Dashboard</h1>
+                <p>Election Commission of India</p>
+            </div>
+            <nav class="nav">
+                <span class="user-info" id="adminInfo"></span>
+                <button id="darkModeToggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('candidates', this)">
+                    <i class="fas fa-users"></i> Candidates
+                </button>
+                <button class="tab-btn" onclick="showTab('results', this)">
+                    <i class="fas fa-chart-bar"></i> Results
+                </button>
+                <button class="tab-btn" onclick="showTab('analytics', this)">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </button>
+                <button class="tab-btn" onclick="showTab('election', this)">
+                    <i class="fas fa-vote-yea"></i> Election Control
+                </button>
+            </div>
+
+            <!-- ── Candidates Tab ── -->
+            <div id="candidatesTab" class="tab-content active">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Candidate Management</h2>
+                    <button class="btn btn-primary" onclick="showAddCandidateModal()">
+                        <i class="fas fa-plus"></i> Add Candidate
+                    </button>
+                </div>
+                <div class="candidates-table">
+                    <table id="candidatesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th><th>Party</th><th>Symbol</th>
+                                <th>Constituency</th><th>State</th><th>Votes</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidatesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ── Results Tab ── -->
+            <div id="resultsTab" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Election Results</h2>
+                    <div class="results-filters">
+                        <select id="constituencyFilter" onchange="loadResults()">
+                            <option value="">All Constituencies</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="loadResults()">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div id="resultsContainer"></div>
+            </div>
+
+            <!-- ── Analytics Tab ── -->
+            <div id="analyticsTab" class="tab-content">
+
+                <!-- Header -->
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Analytics</h2>
+                    <button class="btn btn-secondary" onclick="refreshAnalytics()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+
+                <!-- Stat cards -->
+                <div class="analytics-stat-cards" id="analyticsStatCards">
+                    <div class="stat-card" id="statTotalVotes">
+                        <i class="fas fa-vote-yea"></i>
+                        <div><span class="stat-value" id="scTotalVotes">—</span><span class="stat-label">Total Votes</span></div>
+                    </div>
+                    <div class="stat-card" id="statTopConstituency">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><span class="stat-value" id="scTopConstituency">—</span><span class="stat-label">Top Constituency</span></div>
+                    </div>
+                    <div class="stat-card" id="statTopState">
+                        <i class="fas fa-flag"></i>
+                        <div><span class="stat-value" id="scTopState">—</span><span class="stat-label">Top State</span></div>
+                    </div>
+                    <div class="stat-card" id="statTopCandidate">
+                        <i class="fas fa-user-tie"></i>
+                        <div><span class="stat-value" id="scTopCandidate">—</span><span class="stat-label">Leading Candidate</span></div>
+                    </div>
+                </div>
+
+                <!-- Controls row -->
+                <div class="analytics-controls">
+                    <!-- View switcher -->
+                    <div class="analytics-view-btns">
+                        <button class="view-btn active" id="viewBtnConstituency"
+                            onclick="switchAnalyticsView('constituency', this)">
+                            <i class="fas fa-map-marker-alt"></i> Constituency
+                        </button>
+                        <button class="view-btn" id="viewBtnState"
+                            onclick="switchAnalyticsView('state', this)">
+                            <i class="fas fa-flag"></i> State
+                        </button>
+                        <button class="view-btn" id="viewBtnCandidate"
+                            onclick="switchAnalyticsView('candidate', this)">
+                            <i class="fas fa-user-tie"></i> Candidate
+                        </button>
+                    </div>
+                    <!-- Chart type switcher -->
+                    <div class="analytics-chart-btns">
+                        <button class="chart-type-btn active" id="chartTypeBar"
+                            onclick="switchChartType('bar', this)">
+                            <i class="fas fa-chart-bar"></i> Bar
+                        </button>
+                        <button class="chart-type-btn" id="chartTypePie"
+                            onclick="switchChartType('pie', this)">
+                            <i class="fas fa-chart-pie"></i> Pie
+                        </button>
+                        <button class="chart-type-btn" id="chartTypeDoughnut"
+                            onclick="switchChartType('doughnut', this)">
+                            <i class="fas fa-circle-notch"></i> Doughnut
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chart title -->
+                <p class="analytics-chart-title" id="analyticsChartTitle">Constituency-wise Vote Distribution</p>
+
+                <!-- Chart area -->
+                <div class="analytics-chart-wrap">
+                    <div id="analyticsLoading" class="analytics-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading chart...
+                    </div>
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+
+                <!-- Top performers table -->
+                <div class="analytics-top-table" id="analyticsTopTable"></div>
+
+            </div>
+
+            <!-- ── Election Control Tab ── -->
+            <div id="electionTab" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-vote-yea"></i> Election Control</h2>
+                </div>
+
+                <!-- Status Banner -->
+                <div id="electionStatusBanner" class="election-status-banner">
+                    <div class="status-icon" id="statusIcon"><i class="fas fa-spinner fa-spin"></i></div>
+                    <div class="status-info">
+                        <h3 id="statusTitle">Loading...</h3>
+                        <p id="statusSubtitle"></p>
+                    </div>
+                </div>
+
+                <!-- Countdown -->
+                <div id="adminCountdownWrap" class="countdown-wrap" style="display:none">
+                    <p class="countdown-label"><i class="fas fa-clock"></i> Time Remaining</p>
+                    <div class="countdown-grid">
+                        <div class="countdown-box"><span id="acd-days">00</span><small>Days</small></div>
+                        <div class="countdown-box"><span id="acd-hours">00</span><small>Hours</small></div>
+                        <div class="countdown-box"><span id="acd-mins">00</span><small>Mins</small></div>
+                        <div class="countdown-box"><span id="acd-secs">00</span><small>Secs</small></div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="election-controls">
+                    <div class="control-card">
+                        <h3><i class="fas fa-play-circle"></i> Start Election</h3>
+                        <p>Set an optional end date/time, then start the election.</p>
+                        <div class="form-group" style="margin-top:16px">
+                            <label>End Date &amp; Time (optional)</label>
+                            <input type="datetime-local" id="electionEndTime">
+                        </div>
+                        <button class="btn btn-success" onclick="startElection()">
+                            <i class="fas fa-play"></i> Start Election
+                        </button>
+                    </div>
+
+                    <div class="control-card">
+                        <h3><i class="fas fa-stop-circle"></i> End Election</h3>
+                        <p>Manually end the election and publish results to voters.</p>
+                        <button class="btn btn-danger" onclick="endElection()" style="margin-top:16px">
+                            <i class="fas fa-stop"></i> End Election Now
+                        </button>
+                    </div>
+
+                    <div class="control-card">
+                        <h3><i class="fas fa-redo"></i> Reset Election</h3>
+                        <p>Reset election state back to "not started". Does not delete votes.</p>
+                        <button class="btn btn-warning" onclick="resetElection()" style="margin-top:16px">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /container -->
+    </main>
+
+    <!-- Add Candidate Modal -->
+    <div id="addCandidateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addCandidateModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Add New Candidate</h2>
+            <form id="addCandidateForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="candidateName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Political Party</label>
+                        <input type="text" id="candidateParty" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Election Symbol</label>
+                        <input type="text" id="candidateSymbol" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="candidateAge" min="25" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Constituency</label>
+                        <input type="text" id="candidateConstituency" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <select id="candidateState" required>
+                            <option value="">Select State</option>
+                            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+                            <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+                            <option>Delhi</option><option>Goa</option><option>Gujarat</option>
+                            <option>Haryana</option><option>Himachal Pradesh</option>
+                            <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+                            <option>Madhya Pradesh</option><option>Maharashtra</option>
+                            <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+                            <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                            <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+                            <option>Telangana</option><option>Tripura</option>
+                            <option>Uttar Pradesh</option><option>Uttarakhand</option>
+                            <option>West Bengal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Education</label>
+                    <input type="text" id="candidateEducation" required>
+                </div>
+                <div class="form-group">
+                    <label>Manifesto (Optional)</label>
+                    <textarea id="candidateManifesto" rows="3" maxlength="1000"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-plus"></i> Add Candidate
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Election Commission of India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/admin.js"></script>
+    <script src="js/darkmode.js"></script>
+</body>
+</html>

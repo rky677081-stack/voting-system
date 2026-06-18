@@ -1,0 +1,1969 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+/* header/layout */
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+}
+
+/* logo area: image + text */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* image itself */
+.logo-img {
+  width: 84px;        /* adjust size as needed */
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* logo text stacked vertically */
+.logo-text h1 {
+  font-size: 18px;
+  margin: 0;
+  line-height: 1;
+}
+
+.logo-text p {
+  margin: 0;
+  font-size: 12px;
+  color: #333;
+}
+
+/* responsive tweak */
+@media (max-width: 600px) {
+  .logo-img { width: 56px; }
+  .logo-text h1 { font-size: 16px; }
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #ff9933;
+    color: white;
+}
+
+.user-info {
+    color: #138808;
+    font-weight: 600;
+}
+
+/* Button Styles */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff9933, #ff6600);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff6600, #ff3300);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+}
+
+.btn-secondary {
+    background: #138808;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #0f6606;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(19, 136, 8, 0.4);
+}
+
+.btn-full {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.hero-icon {
+    font-size: 15rem;
+    color: rgba(255, 153, 51, 0.3);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* About Section */
+.about {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 80px 0;
+    margin: 40px 0;
+    border-radius: 20px;
+}
+
+.about h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.feature {
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+}
+
+.feature i {
+    font-size: 3rem;
+    color: #ff9933;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    /* Centre the modal-content on all pages */
+    align-items: center;
+    justify-content: center;
+}
+
+/* When shown via JS style.display or via .modal-open class */
+.modal.modal-open,
+.modal[style*="display: flex"],
+.modal[style*="display:flex"] {
+    display: flex !important;
+}
+
+/* admin.js uses display:block — upgrade it to flex so content centres */
+.modal[style*="display: block"],
+.modal[style*="display:block"] {
+    display: flex !important;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;  /* flex centering handles positioning */
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #333;
+}
+
+.modal h2 {
+    color: #333;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Form Styles */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* Password Strength */
+.password-feedback {
+    margin-top: 8px;
+}
+
+.strength-bar-wrap {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    transition: width 0.3s, background 0.3s;
+}
+
+.strength-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.pwd-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+.pwd-checklist li {
+    padding: 2px 0 2px 20px;
+    position: relative;
+    color: #e53935;
+}
+
+.pwd-checklist li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+}
+
+.pwd-checklist li.pass {
+    color: #2e7d32;
+}
+
+.pwd-checklist li.pass::before {
+    content: '✓';
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* ── Float-group inside form-row grid ───────────────────────── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-row .float-group {
+    margin-bottom: 0;
+}
+
+/* Float-group spacing */
+.float-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff9933;
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+}
+
+.modal-footer a {
+    color: #ff9933;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Voting Styles */
+.voting-header {
+    text-align: center;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.voting-header h2 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.voting-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 1.1rem;
+}
+
+.candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.candidate-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.candidate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-color: #ff9933;
+}
+
+.candidate-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.candidate-symbol {
+    width: 80px;
+    height: 80px;
+    background: #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #ff9933;
+}
+
+.candidate-info h3 {
+    color: #333;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.candidate-info .party {
+    color: #138808;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.candidate-details {
+    color: #666;
+    line-height: 1.8;
+}
+
+.candidate-details p {
+    margin-bottom: 8px;
+}
+
+.vote-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #138808, #0f6606);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.vote-btn:hover {
+    background: linear-gradient(135deg, #0f6606, #0d5505);
+    transform: translateY(-2px);
+}
+
+/* Status Messages */
+.already-voted,
+.not-verified {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px 40px;
+    border-radius: 20px;
+    margin: 40px 0;
+}
+
+.voted-message i,
+.verification-message i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.voted-message i {
+    color: #138808;
+}
+
+.verification-message i {
+    color: #ff9933;
+}
+
+.voted-message h3,
+.verification-message h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Vote Confirmation */
+.vote-confirmation {
+    text-align: center;
+}
+
+.candidate-preview {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.confirmation-text {
+    margin: 20px 0;
+}
+
+.warning-text {
+    color: #ff6600;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.confirmation-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Success Modal */
+.success-modal {
+    text-align: center;
+}
+
+.success-icon i {
+    font-size: 4rem;
+    color: #138808;
+    margin-bottom: 20px;
+}
+
+/* Admin Styles */
+.admin-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: #ff9933;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    color: #333;
+    font-size: 2rem;
+}
+
+/* Table Styles */
+.candidates-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    margin: 0 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.edit-btn {
+    background: #ff9933;
+    color: white;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+/* Results Styles */
+.results-filters {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.results-filters select {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+}
+
+.result-card {
+    background: white;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-header {
+    background: #f8f9fa;
+    padding: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.result-header h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.result-stats {
+    display: flex;
+    gap: 30px;
+    color: #666;
+}
+
+.result-candidates {
+    padding: 20px;
+}
+
+.result-candidate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.result-candidate:last-child {
+    border-bottom: none;
+}
+
+.candidate-result-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.result-symbol {
+    width: 40px;
+    height: 40px;
+    background: #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ff9933;
+}
+
+.result-votes {
+    text-align: right;
+}
+
+.vote-count {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.vote-percentage {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #ff9933;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-spinner p {
+    color: white;
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+.footer {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .voting-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .candidates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .confirmation-buttons {
+        flex-direction: column;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .results-filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DARK MODE — global transitions + overrides
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Smooth colour transitions on every element */
+*, *::before, *::after {
+    transition: background-color 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ── Dark Mode Toggle Button ─────────────────────────────────── */
+#darkModeToggle {
+    background: transparent;
+    border: 2px solid #ff9933;
+    color: #ff9933;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+#darkModeToggle:hover {
+    background: #ff9933;
+    color: #fff;
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* ── Base dark body ──────────────────────────────────────────── */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a0a00 0%, #121212 50%, #0a1f0a 100%);
+    color: #e0e0e0;
+}
+
+/* ── Header / Navbar ─────────────────────────────────────────── */
+body.dark-mode .header {
+    background: rgba(18, 18, 18, 0.97);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode h1, body.dark-mode h2,
+body.dark-mode h3, body.dark-mode h4 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .nav-link {
+    color: #cccccc;
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+    background: #ff9933;
+    color: #fff;
+}
+
+body.dark-mode .user-info {
+    color: #66bb6a;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+body.dark-mode .btn-primary {
+    background: linear-gradient(135deg, #e65c00, #cc4400);
+}
+
+body.dark-mode .btn-secondary {
+    background: #2e7d32;
+}
+
+body.dark-mode #darkModeToggle {
+    border-color: #ff9933;
+    color: #ff9933;
+}
+
+body.dark-mode #darkModeToggle:hover {
+    background: #ff9933;
+    color: #121212;
+}
+
+/* ── Cards / Feature blocks ──────────────────────────────────── */
+body.dark-mode .feature,
+body.dark-mode .candidate-card,
+body.dark-mode .result-card,
+body.dark-mode .voting-header {
+    background: #1e1e1e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: #e0e0e0;
+}
+
+body.dark-mode .feature i {
+    color: #ff9933;
+}
+
+/* ── About section ───────────────────────────────────────────── */
+body.dark-mode .about {
+    background: rgba(30, 30, 30, 0.95);
+}
+
+/* ── Modals ──────────────────────────────────────────────────── */
+body.dark-mode .modal-content {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .modal h2 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .close {
+    color: #aaaaaa;
+}
+
+body.dark-mode .close:hover {
+    color: #ffffff;
+}
+
+body.dark-mode .modal-footer {
+    color: #aaaaaa;
+}
+
+body.dark-mode .modal-footer a {
+    color: #ff9933;
+}
+
+/* ── Forms / Inputs ──────────────────────────────────────────── */
+body.dark-mode .form-group label {
+    color: #cccccc;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background: #2a2a2a;
+    border-color: #444444;
+    color: #e0e0e0;
+}
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+    color: #888888;
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group select:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: #ff9933;
+    outline: none;
+}
+
+body.dark-mode .form-group select option {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .toggle-password {
+    color: #aaaaaa;
+}
+
+/* ── Password strength checklist ─────────────────────────────── */
+body.dark-mode .strength-bar-wrap {
+    background: #3a3a3a;
+}
+
+body.dark-mode .pwd-checklist li {
+    color: #ef9a9a;
+}
+
+body.dark-mode .pwd-checklist li.pass {
+    color: #a5d6a7;
+}
+
+/* ── Tables (Admin) ──────────────────────────────────────────── */
+body.dark-mode table {
+    background: #1e1e1e;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode th {
+    background: #2a2a2a;
+    color: #f0f0f0;
+}
+
+body.dark-mode td {
+    color: #cccccc;
+    border-bottom-color: #333333;
+}
+
+body.dark-mode tr:hover {
+    background: #252525;
+}
+
+/* ── Admin tabs ──────────────────────────────────────────────── */
+body.dark-mode .admin-tabs {
+    background: rgba(30, 30, 30, 0.95);
+}
+
+body.dark-mode .tab-btn {
+    color: #cccccc;
+}
+
+body.dark-mode .tab-btn.active,
+body.dark-mode .tab-btn:hover {
+    background: #ff9933;
+    color: #fff;
+}
+
+body.dark-mode .tab-content {
+    background: rgba(30, 30, 30, 0.97);
+    color: #e0e0e0;
+}
+
+body.dark-mode .section-header h2 {
+    color: #f0f0f0;
+}
+
+/* ── Results ─────────────────────────────────────────────────── */
+body.dark-mode .result-header {
+    background: #252525;
+    border-bottom-color: #333333;
+}
+
+body.dark-mode .result-header h3 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .result-stats {
+    color: #aaaaaa;
+}
+
+body.dark-mode .result-candidate {
+    border-bottom-color: #333333;
+}
+
+body.dark-mode .result-candidate.winner {
+    background: linear-gradient(135deg, #2a2000, #1a1500) !important;
+    border-left-color: #f39c12;
+}
+
+body.dark-mode .result-candidate.winner .candidate-name {
+    color: #f39c12 !important;
+}
+
+body.dark-mode .result-symbol {
+    background: #2a2a2a;
+    color: #ff9933;
+}
+
+body.dark-mode .vote-count {
+    color: #f0f0f0;
+}
+
+body.dark-mode .vote-percentage {
+    color: #aaaaaa;
+}
+
+/* ── Candidate cards (voting page) ───────────────────────────── */
+body.dark-mode .candidate-card:hover {
+    border-color: #ff9933;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .candidate-symbol {
+    background: #2a2a2a;
+    color: #ff9933;
+}
+
+body.dark-mode .candidate-info h3,
+body.dark-mode .candidate-name {
+    color: #f0f0f0;
+}
+
+body.dark-mode .candidate-info .party,
+body.dark-mode .candidate-party {
+    color: #66bb6a;
+}
+
+body.dark-mode .candidate-details,
+body.dark-mode .candidate-details p {
+    color: #aaaaaa;
+}
+
+body.dark-mode .vote-btn {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+}
+
+body.dark-mode .vote-btn:hover {
+    background: linear-gradient(135deg, #1b5e20, #145214);
+}
+
+/* ── Candidate preview in confirm modal ──────────────────────── */
+body.dark-mode .candidate-preview {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .warning-text {
+    color: #ffb74d;
+}
+
+/* ── Already voted / not verified banners ────────────────────── */
+body.dark-mode .already-voted,
+body.dark-mode .not-verified {
+    background: rgba(30, 30, 30, 0.97);
+}
+
+body.dark-mode .voted-message h3,
+body.dark-mode .verification-message h3 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .voted-message p,
+body.dark-mode .verification-message p {
+    color: #aaaaaa;
+}
+
+/* ── Results filter select ───────────────────────────────────── */
+body.dark-mode .results-filters select {
+    background: #2a2a2a;
+    border-color: #444444;
+    color: #e0e0e0;
+}
+
+/* ── Loading spinner overlay ─────────────────────────────────── */
+body.dark-mode .loading-spinner {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+body.dark-mode .footer {
+    background: rgba(0, 0, 0, 0.95);
+    color: #aaaaaa;
+}
+
+/* ── Action buttons in table ─────────────────────────────────── */
+body.dark-mode .edit-btn {
+    background: #e65c00;
+}
+
+body.dark-mode .delete-btn {
+    background: #c62828;
+}
+
+/* ── Hero section text ───────────────────────────────────────── */
+body.dark-mode .hero-content h2 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .hero-content p {
+    color: #aaaaaa;
+}
+
+body.dark-mode .hero-icon {
+    color: rgba(255, 153, 51, 0.15);
+}
+
+/* ── Scrollbar (webkit) ──────────────────────────────────────── */
+body.dark-mode ::-webkit-scrollbar {
+    width: 8px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-radius: 4px;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: #ff9933;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DARK MODE — Logo & Image fixes
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Invert + hue-rotate makes a white-bg logo look natural on dark bg.
+   brightness(0.9) softens the harsh invert so it doesn't look neon. */
+body.dark-mode .logo-img {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9);
+    transition: filter 0.3s ease;
+}
+
+/* Logo wrapper — give it a subtle dark pill so the image
+   doesn't float on a transparent header */
+body.dark-mode .logo {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 4px 10px 4px 4px;
+}
+
+/* Logo text colours */
+body.dark-mode .logo-text h1 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .logo-text p {
+    color: #aaaaaa;
+}
+
+/* Also covers the plain <h1> / <p> sitting directly inside .logo
+   (admin.html uses this pattern) */
+body.dark-mode .logo h1 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .logo p {
+    color: #aaaaaa;
+}
+
+/* Any other <img> that might have a light background (e.g. candidate
+   photos, party symbols rendered as <img>) gets a gentle dim */
+body.dark-mode img:not(.logo-img) {
+    opacity: 0.88;
+    transition: opacity 0.3s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELECTION STATUS & CONTROL
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Election status box (voter page: not started) ───────────── */
+.election-status-box {
+    text-align: center;
+    padding: 60px 40px;
+    border-radius: 20px;
+    margin: 30px 0;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+.election-status-box i {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    display: block;
+}
+.election-status-box h3 { font-size: 1.8rem; margin-bottom: 10px; color: #333; }
+.election-status-box p  { color: #666; font-size: 1.05rem; }
+.status-not-started i   { color: #ff9933; }
+
+/* ── Countdown banner (voter page) ───────────────────────────── */
+.countdown-banner {
+    background: linear-gradient(135deg, #ff9933, #ff6600);
+    border-radius: 16px;
+    padding: 20px 30px;
+    margin-bottom: 28px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255,102,0,0.3);
+}
+.countdown-label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    opacity: 0.92;
+}
+.countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.countdown-box {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px 18px;
+    min-width: 72px;
+    text-align: center;
+}
+.countdown-box span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.countdown-box small {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+/* ── Results header banner (voter page) ──────────────────────── */
+.results-header-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #138808, #0f6606);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 20px rgba(19,136,8,0.3);
+}
+.results-header-banner i {
+    font-size: 3rem;
+    opacity: 0.9;
+}
+.results-header-banner h2 { margin: 0 0 4px; font-size: 1.6rem; }
+.results-header-banner p  { margin: 0; opacity: 0.88; }
+
+/* ── Results loading / error ─────────────────────────────────── */
+.results-loading,
+.results-error {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.1rem;
+    color: #666;
+}
+.results-error i { font-size: 2.5rem; color: #e53935; margin-bottom: 12px; display: block; }
+
+/* ── Voter result card ───────────────────────────────────────── */
+.voter-result-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+.voter-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: #f8f9fa;
+    border-bottom: 2px solid #eee;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.voter-result-header h3 { margin: 0; color: #333; font-size: 1.2rem; }
+.total-votes-badge {
+    background: #ff9933;
+    color: #fff;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ── Winner banner ───────────────────────────────────────────── */
+.winner-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #fff8e1, #fff3cd);
+    border-left: 5px solid #f39c12;
+}
+.winner-banner i { font-size: 1.8rem; color: #f39c12; }
+.winner-banner strong { display: block; font-size: 1.05rem; color: #333; }
+.winner-banner span   { font-size: 0.88rem; color: #666; }
+.winner-votes {
+    margin-left: auto;
+    font-weight: 700;
+    color: #f39c12;
+    font-size: 1rem;
+}
+
+/* ── Candidate rows ──────────────────────────────────────────── */
+.voter-candidates-list { padding: 16px 24px; }
+.voter-candidate-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.voter-candidate-row:last-child { border-bottom: none; }
+.voter-candidate-row.is-winner  { background: rgba(243,156,18,0.06); border-radius: 8px; padding: 12px 10px; }
+
+.vc-left  { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.vc-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.vc-rank   { font-weight: 700; color: #999; font-size: 0.9rem; width: 20px; text-align: center; }
+.vc-symbol { font-size: 1.5rem; }
+.vc-info   { display: flex; flex-direction: column; min-width: 0; }
+.vc-name   { font-weight: 600; color: #333; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vc-party  { font-size: 0.8rem; color: #138808; }
+
+.vc-bar-wrap {
+    width: 100px;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.vc-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9933, #ff6600);
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+.is-winner .vc-bar { background: linear-gradient(90deg, #f39c12, #e67e22); }
+.vc-pct   { font-size: 0.85rem; color: #666; width: 42px; text-align: right; }
+.vc-count { font-weight: 700; color: #333; font-size: 0.9rem; width: 36px; text-align: right; }
+
+/* ── Admin: Election status banner ───────────────────────────── */
+.election-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    transition: background 0.3s, border-color 0.3s;
+}
+.election-status-banner .status-icon { font-size: 2.4rem; }
+.election-status-banner .status-info h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.election-status-banner .status-info p  { margin: 0; color: #666; font-size: 0.9rem; }
+
+.status-not_started { background: #fff8e1; border-color: #ff9933; }
+.status-not_started .status-icon { color: #ff9933; }
+.status-running     { background: #e8f5e9; border-color: #138808; }
+.status-running .status-icon     { color: #138808; }
+.status-ended       { background: #fce4ec; border-color: #c62828; }
+.status-ended .status-icon       { color: #c62828; }
+
+/* ── Admin: countdown wrap ───────────────────────────────────── */
+.countdown-wrap {
+    background: linear-gradient(135deg, #138808, #0f6606);
+    border-radius: 14px;
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    color: #fff;
+    text-align: center;
+}
+.countdown-wrap .countdown-label { margin-bottom: 12px; font-weight: 600; }
+
+/* ── Admin: election control cards ───────────────────────────── */
+.election-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+.control-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border: 2px solid #f0f0f0;
+}
+.control-card h3 { margin: 0 0 8px; font-size: 1.1rem; color: #333; }
+.control-card p  { color: #666; font-size: 0.9rem; margin: 0; }
+
+.btn-success { background: linear-gradient(135deg, #138808, #0f6606); color: #fff; }
+.btn-success:hover { background: linear-gradient(135deg, #0f6606, #0d5505); transform: translateY(-2px); }
+.btn-danger  { background: linear-gradient(135deg, #c62828, #b71c1c); color: #fff; }
+.btn-danger:hover  { background: linear-gradient(135deg, #b71c1c, #a31515); transform: translateY(-2px); }
+.btn-warning { background: linear-gradient(135deg, #f39c12, #e67e22); color: #fff; }
+.btn-warning:hover { background: linear-gradient(135deg, #e67e22, #d35400); transform: translateY(-2px); }
+
+/* ── Dark mode overrides ─────────────────────────────────────── */
+body.dark-mode .election-status-box   { background: #1e1e1e; }
+body.dark-mode .election-status-box h3 { color: #f0f0f0; }
+body.dark-mode .election-status-box p  { color: #aaa; }
+body.dark-mode .voter-result-card      { background: #1e1e1e; }
+body.dark-mode .voter-result-header    { background: #252525; border-bottom-color: #333; }
+body.dark-mode .voter-result-header h3 { color: #f0f0f0; }
+body.dark-mode .winner-banner          { background: linear-gradient(135deg, #2a2000, #1a1500); }
+body.dark-mode .winner-banner strong   { color: #f0f0f0; }
+body.dark-mode .voter-candidate-row    { border-bottom-color: #333; }
+body.dark-mode .voter-candidate-row.is-winner { background: rgba(243,156,18,0.08); }
+body.dark-mode .vc-name                { color: #f0f0f0; }
+body.dark-mode .vc-bar-wrap            { background: #3a3a3a; }
+body.dark-mode .vc-count               { color: #f0f0f0; }
+body.dark-mode .election-status-banner { background: #252525; border-color: #444; }
+body.dark-mode .election-status-banner .status-info p { color: #aaa; }
+body.dark-mode .status-not_started    { background: #2a1f00; border-color: #ff9933; }
+body.dark-mode .status-running        { background: #0a1f0a; border-color: #138808; }
+body.dark-mode .status-ended          { background: #1f0a0a; border-color: #c62828; }
+body.dark-mode .control-card          { background: #1e1e1e; border-color: #333; }
+body.dark-mode .control-card h3       { color: #f0f0f0; }
+body.dark-mode .control-card p        { color: #aaa; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .countdown-grid   { gap: 8px; }
+    .countdown-box    { min-width: 58px; padding: 8px 10px; }
+    .countdown-box span { font-size: 1.5rem; }
+    .vc-bar-wrap      { width: 60px; }
+    .results-header-banner { flex-direction: column; text-align: center; }
+    .winner-banner    { flex-wrap: wrap; }
+    .election-controls { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONSTITUENCY-SPECIFIC RESULTS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Constituency identity badge ─────────────────────────────── */
+.constituency-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: linear-gradient(135deg, #ff9933 0%, #ff6600 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.35);
+}
+.cb-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.cb-left i {
+    font-size: 2rem;
+    opacity: 0.9;
+}
+.cb-left h3 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    color: #fff;
+}
+.cb-left p {
+    margin: 0;
+    font-size: 0.88rem;
+    opacity: 0.88;
+}
+.cb-name {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cb-lock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ── Winner card ─────────────────────────────────────────────── */
+.winner-card {
+    position: relative;
+    background: linear-gradient(135deg, #fffde7, #fff8e1);
+    border: 2px solid #f39c12;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 24px rgba(243, 156, 18, 0.2);
+    overflow: hidden;
+}
+.winner-card::before {
+    content: 'WINNER';
+    position: absolute;
+    top: 12px;
+    right: -22px;
+    background: #f39c12;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 4px 32px;
+    transform: rotate(45deg);
+}
+.wc-crown {
+    font-size: 2.2rem;
+    color: #f39c12;
+    margin-bottom: 12px;
+    text-align: center;
+}
+.wc-body {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.wc-symbol {
+    font-size: 2.8rem;
+    background: rgba(243, 156, 18, 0.12);
+    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.wc-info {
+    flex: 1;
+    min-width: 0;
+}
+.wc-info h3 {
+    margin: 0 0 4px;
+    font-size: 1.4rem;
+    color: #333;
+}
+.wc-info p {
+    margin: 0;
+    color: #138808;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.wc-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+.wc-votes {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #f39c12;
+}
+.wc-pct {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 600;
+}
+
+/* ── No results box ──────────────────────────────────────────── */
+.no-results-box {
+    text-align: center;
+    padding: 60px 40px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+}
+.no-results-box i {
+    font-size: 3.5rem;
+    color: #ff9933;
+    margin-bottom: 16px;
+    display: block;
+}
+.no-results-box h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+.no-results-box p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* ── Dark mode overrides ─────────────────────────────────────── */
+body.dark-mode .winner-card {
+    background: linear-gradient(135deg, #2a2000, #1f1800);
+    border-color: #f39c12;
+}
+body.dark-mode .wc-info h3  { color: #f0f0f0; }
+body.dark-mode .wc-info p   { color: #66bb6a; }
+body.dark-mode .wc-pct      { color: #aaa; }
+body.dark-mode .wc-symbol   { background: rgba(243, 156, 18, 0.15); }
+body.dark-mode .no-results-box { background: #1e1e1e; }
+body.dark-mode .no-results-box h3 { color: #f0f0f0; }
+body.dark-mode .no-results-box p  { color: #aaa; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .constituency-badge { flex-direction: column; align-items: flex-start; }
+    .wc-body            { flex-direction: column; align-items: center; text-align: center; }
+    .wc-stats           { align-items: center; }
+    .winner-card::before { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ADMIN ANALYTICS PANEL
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Stat cards row ──────────────────────────────────────────── */
+.analytics-stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border-left: 4px solid #ff9933;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.stat-card:nth-child(2) { border-left-color: #138808; }
+.stat-card:nth-child(3) { border-left-color: #3498db; }
+.stat-card:nth-child(4) { border-left-color: #9b59b6; }
+.stat-card i { font-size: 1.8rem; color: #ff9933; flex-shrink: 0; }
+.stat-card:nth-child(2) i { color: #138808; }
+.stat-card:nth-child(3) i { color: #3498db; }
+.stat-card:nth-child(4) i { color: #9b59b6; }
+.stat-card div { display: flex; flex-direction: column; min-width: 0; }
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.stat-label { font-size: 0.78rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Controls row ────────────────────────────────────────────── */
+.analytics-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.analytics-view-btns,
+.analytics-chart-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* View switcher buttons */
+.view-btn {
+    padding: 8px 18px;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #555;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.view-btn:hover  { border-color: #ff9933; color: #ff9933; }
+.view-btn.active { background: #ff9933; border-color: #ff9933; color: #fff; }
+
+/* Chart type buttons */
+.chart-type-btn {
+    padding: 7px 14px;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #555;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.chart-type-btn:hover  { border-color: #138808; color: #138808; }
+.chart-type-btn.active { background: #138808; border-color: #138808; color: #fff; }
+
+/* ── Chart title ─────────────────────────────────────────────── */
+.analytics-chart-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 12px;
+    padding-left: 4px;
+    border-left: 3px solid #ff9933;
+    padding-left: 10px;
+}
+
+/* ── Chart wrapper ───────────────────────────────────────────── */
+.analytics-chart-wrap {
+    position: relative;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    margin-bottom: 28px;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.analytics-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: #888;
+    min-height: 280px;
+    width: 100%;
+}
+#analyticsChart {
+    max-height: 420px;
+    width: 100% !important;
+}
+
+/* ── Top performers table ────────────────────────────────────── */
+.top-table-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.top-table-title i { color: #f39c12; }
+
+.top-table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+
+.top-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+.top-table th {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    color: #444;
+    border-bottom: 2px solid #eee;
+}
+.top-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    vertical-align: middle;
+}
+.top-table tr:last-child td { border-bottom: none; }
+.top-table tr.top-row td    { background: rgba(243,156,18,0.06); }
+.top-table tr:hover td      { background: #fafafa; }
+.top-extra { font-size: 0.8rem; color: #888; }
+
+.top-bar-wrap {
+    width: 100px;
+    height: 8px;
+    background: #e8e8e8;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.top-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9933, #ff6600);
+    border-radius: 4px;
+    transition: width 0.6s ease;
+    min-width: 2px;
+}
+.top-table tr.top-row .top-bar { background: linear-gradient(90deg, #f39c12, #e67e22); }
+
+/* ── Dark mode ───────────────────────────────────────────────── */
+body.dark-mode .stat-card           { background: #1e1e1e; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+body.dark-mode .stat-value          { color: #f0f0f0; }
+body.dark-mode .stat-label          { color: #888; }
+body.dark-mode .view-btn            { background: #2a2a2a; border-color: #444; color: #ccc; }
+body.dark-mode .view-btn:hover      { border-color: #ff9933; color: #ff9933; }
+body.dark-mode .view-btn.active     { background: #ff9933; border-color: #ff9933; color: #121212; }
+body.dark-mode .chart-type-btn      { background: #2a2a2a; border-color: #444; color: #ccc; }
+body.dark-mode .chart-type-btn:hover  { border-color: #66bb6a; color: #66bb6a; }
+body.dark-mode .chart-type-btn.active { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+body.dark-mode .analytics-chart-title { color: #ccc; }
+body.dark-mode .analytics-chart-wrap  { background: #1e1e1e; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+body.dark-mode .analytics-loading     { color: #888; }
+body.dark-mode .top-table-title        { color: #f0f0f0; }
+body.dark-mode .top-table-wrap         { box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+body.dark-mode .top-table              { background: #1e1e1e; }
+body.dark-mode .top-table th           { background: #252525; color: #ccc; border-bottom-color: #333; }
+body.dark-mode .top-table td           { color: #bbb; border-bottom-color: #2a2a2a; }
+body.dark-mode .top-table tr.top-row td { background: rgba(243,156,18,0.08); }
+body.dark-mode .top-table tr:hover td   { background: #252525; }
+body.dark-mode .top-extra              { color: #777; }
+body.dark-mode .top-bar-wrap           { background: #3a3a3a; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .analytics-controls { flex-direction: column; align-items: flex-start; }
+    .top-bar-wrap        { width: 60px; }
+    .analytics-stat-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+    .analytics-stat-cards { grid-template-columns: 1fr; }
+}

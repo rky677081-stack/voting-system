@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Online Voting System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="Election-Commission_Preview-preview.png" alt="Election Commission" class="logo-img">
+                <h1>भारत निर्वाचन आयोग</h1>
+                <p>Election Commission of India</p>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#" class="nav-link" onclick="showLogin()">Login</a>
+                <a href="#" class="nav-link" onclick="showRegister()">Register</a>
+                <button id="darkModeToggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Secure Online Voting System</h2>
+                    <p>Exercise your democratic right from the comfort of your home</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showLogin()">
+                            <i class="fas fa-vote-yea"></i> Vote Now
+                        </button>
+                        <button class="btn btn-secondary" onclick="showRegister()">
+                            <i class="fas fa-user-plus"></i> Register to Vote
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-vote-yea hero-icon"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Online Voting</h2>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure & Encrypted</h3>
+                        <p>Your vote is protected with advanced encryption technology</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <h3>24/7 Availability</h3>
+                        <p>Vote anytime during the election period</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Friendly</h3>
+                        <p>Access from any device - computer, tablet, or smartphone</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Voter Login</h2>
+            <form id="loginForm">
+                <div class="float-group">
+                    <input type="text" id="loginVoterId" placeholder=" " required autocomplete="username">
+                    <label class="float-label" for="loginVoterId">Voter ID (e.g., ABC1234567)</label>
+                </div>
+                <div class="float-group">
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" placeholder=" " required autocomplete="current-password">
+                        <label class="float-label" for="loginPassword">Password</label>
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> <span class="btn-text">Login</span>
+                </button>
+            </form>
+            <p class="modal-footer">
+                Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Voter Registration</h2>
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="float-group">
+                        <input type="text" id="registerName" placeholder=" " required>
+                        <label class="float-label" for="registerName">Full Name</label>
+                    </div>
+                    <div class="float-group">
+                        <input type="text" id="registerVoterId" placeholder=" " required>
+                        <label class="float-label" for="registerVoterId">Voter ID</label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="float-group">
+                        <input type="email" id="registerEmail" placeholder=" " required>
+                        <label class="float-label" for="registerEmail">Email</label>
+                    </div>
+                    <div class="float-group">
+                        <input type="tel" id="registerPhone" placeholder=" " required>
+                        <label class="float-label" for="registerPhone">Phone</label>
+                    </div>
+                </div>
+                <div class="float-group">
+                    <input type="text" id="registerAadhar" placeholder=" " required>
+                    <label class="float-label" for="registerAadhar">Aadhar Number</label>
+                </div>
+                <div class="form-row">
+                    <div class="float-group">
+                        <input type="text" id="registerConstituency" placeholder=" " required>
+                        <label class="float-label" for="registerConstituency">Constituency</label>
+                    </div>
+                    <div class="float-group">
+                        <select id="registerState" required>
+                            <option value=""></option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                        </select>
+                        <label class="float-label" for="registerState">State</label>
+                    </div>
+                </div>
+                <div class="float-group">
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword" placeholder=" " required oninput="validatePassword(this.value)" autocomplete="new-password">
+                        <label class="float-label" for="registerPassword">Password</label>
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('registerPassword', this)"></i>
+                    </div>
+                    <div id="passwordFeedback" class="password-feedback" style="display:none">
+                        <div class="strength-bar-wrap">
+                            <div id="strengthBar" class="strength-bar"></div>
+                        </div>
+                        <span id="strengthLabel" class="strength-label"></span>
+                        <ul class="pwd-checklist">
+                            <li id="chk-len">At least 8 characters</li>
+                            <li id="chk-upper">One uppercase letter (A-Z)</li>
+                            <li id="chk-lower">One lowercase letter (a-z)</li>
+                            <li id="chk-num">One number (0-9)</li>
+                            <li id="chk-special">One special character (!@#$%^&*)</li>
+                        </ul>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+                    <span class="btn-text">Register</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Verify Modal -->
+    <div id="verifyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('verifyModal')">&times;</span>
+            <h2><i class="fas fa-envelope"></i> Email Verification</h2>
+            <p style="text-align:center;">
+                Verification email sent. Please check your inbox.
+            </p>
+            <button onclick="checkVerification()" class="btn btn-primary btn-full">
+                I have verified
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Election Commission of India. All rights reserved.</p>
+            <p>Secure • Transparent • Democratic</p>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/darkmode.js"></script>
+
+    <!-- Firebase — email verification only -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, sendEmailVerification,
+                 onAuthStateChanged, signInWithEmailAndPassword }
+        from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD7Og5JKMlpFxC0TCyYAQ18g-Qrz_i7rYM",
+            authDomain: "voting-app-6336f.firebaseapp.com",
+            projectId: "voting-app-6336f",
+            appId: "1:614122363033:web:924acf26a95f6207644008"
+        };
+
+        const firebaseApp = initializeApp(firebaseConfig);
+        const auth = getAuth(firebaseApp);
+
+        // Expose Firebase auth helpers for app.js to call after successful registration
+        window._firebaseSendVerification = async (email, password) => {
+            try {
+                let cred;
+                try {
+                    cred = await createUserWithEmailAndPassword(auth, email, password);
+                } catch (err) {
+                    if (err.code === 'auth/email-already-in-use') {
+                        cred = await signInWithEmailAndPassword(auth, email, password);
+                    } else { throw err; }
+                }
+                await sendEmailVerification(cred.user);
+                return { ok: true };
+            } catch (err) {
+                return { ok: false, message: err.message };
+            }
+        };
+
+        // Auto-sync verified status to MongoDB
+        onAuthStateChanged(auth, async (user) => {
+            if (user && user.emailVerified) {
+                try {
+                    await fetch('http://localhost:5000/api/auth/verify-email', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: user.email })
+                    });
+                } catch (err) { console.error('MongoDB verify-email sync error:', err); }
+            }
+        });
+
+        // Manual verification check button
+        window.checkVerification = async function () {
+            const user = auth.currentUser;
+            if (!user) { showToast('No active session found.', 'error'); return; }
+            await user.reload();
+            if (user.emailVerified) {
+                try {
+                    await fetch('http://localhost:5000/api/auth/verify-email', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: user.email })
+                    });
+                } catch (err) { console.error(err); }
+                showToast('✅ Email verified! You can now log in.', 'success');
+                closeModal('verifyModal');
+                showLogin();
+            } else {
+                showToast('❌ Not verified yet. Please check your inbox.', 'error');
+            }
+        };
+    </script>
+</body>
+</html>
